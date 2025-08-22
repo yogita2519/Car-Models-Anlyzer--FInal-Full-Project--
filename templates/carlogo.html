@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Logo Cards</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f4f4f4;
+            margin-top: 80px;
+        }
+        .card {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        .card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+    </style>
+    <nav class="nav"> 
+        <div class="logo">
+            <h1 class="logo-title"> CAR<span class="highlight">LYZER</span></h1>
+        </div>
+
+        
+        <div class="item">
+            <a class="home-btn" href="{{ url_for('index') }}">Home</a>
+            <a class="compare-btn" href="{{ url_for('compare') }}">Compare</a>
+            <a class="Brand-btn" href="{{ url_for('carlogo') }}">Brand</a>
+            <a class="About-btn" href="#about">About</a>
+            <a class="Contack Us-btn" href="#contact">Contact Us</a>
+        </div>
+    </nav>
+</head>
+<body>
+    <div class="card" onclick="window.location.href='https://www.marutisuzuki.com'">
+        <img src="https://logo.clearbit.com/marutisuzuki.com" alt="Maruti Suzuki">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.hyundai.com'">
+        <img src="https://logo.clearbit.com/hyundai.com" alt="Hyundai">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.tatamotors.com'">
+        <img src="https://logo.clearbit.com/tatamotors.com" alt="Tata Motors">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.mahindra.com'">
+        <img src="https://logo.clearbit.com/mahindra.com" alt="Mahindra">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.toyota.com'">
+        <img src="https://logo.clearbit.com/toyota.com" alt="Toyota">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.kia.com'">
+        <img src="https://logo.clearbit.com/kia.com" alt="Kia">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.honda.com'">
+        <img src="https://logo.clearbit.com/honda.com" alt="Honda">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.volkswagen.com'">
+        <img src="https://logo.clearbit.com/volkswagen.com" alt="Volkswagen">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.renault.com'">
+        <img src="https://logo.clearbit.com/renault.com" alt="Renault">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.skoda-auto.com'">
+        <img src="https://logo.clearbit.com/skoda-auto.com" alt="Skoda">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.nissan-global.com'">
+        <img src="https://logo.clearbit.com/nissan-global.com" alt="Nissan">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.mgmotor.co.in'">
+        <img src="https://logo.clearbit.com/mgmotor.co.in" alt="MG Motor">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.ford.com'">
+        <img src="https://media.designrush.com/inspiration_images/291693/conversions/ford_logo_0_c4103a3013ad-mobile.jpg" alt="Ford">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.mercedes-benz.com'">
+        <img src="https://logo.clearbit.com/mercedes-benz.com" alt="Mercedes">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.bmw.com'">
+        <img src="https://logo.clearbit.com/bmw.com" alt="BMW">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.audi.com'">
+        <img src="https://logo.clearbit.com/audi.com" alt="Audi">   
+    </div>
+    <div class="card" onclick="window.location.href='https://www.jaguar.com'">
+        <img src="https://logo.clearbit.com/jaguar.com" alt="Jaguar">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.landrover.com'">
+        <img src="https://logo.clearbit.com/landrover.in" alt="Land Rover">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.porsche.com'">
+        <img src="https://logo.clearbit.com/porsche.com" alt="Porsche">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.rolls-roycemotorcars.com'">
+        <img src="https://logo.clearbit.com/rolls-roycemotorcars.com" alt="Rolls Royce">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.bentleymotors.com'">
+        <img src="https://logo.clearbit.com/bentleymotors.com" alt="Bentley">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.ferrari.com'">
+        <img src="https://logo.clearbit.com/ferrari.com" alt="Ferrari">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.lamborghini.com'">
+        <img src="https://logo.clearbit.com/lamborghini.com" alt="Lamborghini">
+    </div>
+    <div class="card" onclick="window.location.href='https://www.maserati.com'">
+        <img src="https://logo.clearbit.com/maserati.com" alt="Maserati">
+    </div>
+
+    
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let currentLocation = window.location.pathname;
+        let navLinks = document.querySelectorAll(".nav .item a");
+
+        navLinks.forEach(link => {
+            if (link.getAttribute("href") === currentLocation) {
+                link.classList.add("active");
+            }
+        });
+    });
+</script>
+
+</html>

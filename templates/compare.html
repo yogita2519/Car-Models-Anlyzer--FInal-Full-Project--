@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Sales Comparison</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg,rgb(235, 231, 251),rgb(206, 212, 249),rgb(179, 188, 255)); /* Light blue gradient */
+            color: #333; /* Dark text for contrast */
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            margin-top: 80px;
+        }
+        .container {
+            width: 80%;
+            height: 150%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #222;
+            font-weight: bold;
+        }
+
+        .container h2 {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.6;
+            text-align: justify;
+            padding: 15px;
+            border-left: 5px solid #007bff; /* Blue left border */
+            background: linear-gradient(to right, #ffffff, #e9ecef);
+            border-radius: 5px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .container h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color:rgb(9, 15, 22); /* Blue color */
+            text-transform: uppercase;
+            margin-top: 20px;
+            letter-spacing: 1.2px;
+            text-shadow: 2px 2px 5px rgba(0, 123, 255, 0.3);
+        }
+        
+        /* 📊 Graph Styling */
+        .graph-container {
+            margin: 20px auto;
+            width: 90%;
+            max-width: 1300px; /* Increase width */
+            height: 800px; /* Increase height to match graph */
+            padding: 20px;
+            background:rgb(235, 233, 247);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        
+        }
+        
+        .plotly-graph-div {
+            width: 100%;
+            height: 500px; /* Match increased graph height */
+        }
+        
+        /* Hover effect */
+        .graph-container:hover {
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 🎨 Graph Background */
+        .plotly {
+            background: rgb(73, 158, 173) !important;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        
+    </style>
+    <nav class="nav"> 
+        <div class="logo">
+            <h1 class="logo-title"> CAR<span class="highlight">LYZER</span></h1>
+        </div>
+        
+        <div class="item">
+            <a class="home-btn" href="{{ url_for('index') }}">Home</a>
+            <a class="compare-btn" href="{{ url_for('compare') }}">Compare</a>
+            <a class="Brand-btn" href="{{ url_for('carlogo') }}">Brand</a>
+            <a class="About-btn" href="#about">About</a>
+            <a class="Contack Us-btn" href="#contact">Contact Us</a>
+        </div>
+    </nav>
+</head>
+<body>
+    
+    <h1>Car Sales Comparison</h1>
+    <h1> Car Brands Sales's 2022 </h1>
+
+    <div class="container">
+        <h2>Maruti Suzuki led the market with impressive sales of around 7,000–7,800 units per month, making it the top-selling brand of the year. 
+            Hyundai maintained its strong position, selling approximately 4,000–4,500 units per month, driven by its best-selling SUVs and hatchbacks.
+            Tata Motors saw rapid growth in 2022, with monthly sales reaching 3,800–4,200 units, thanks to its strong focus on EVs and safety.
+            Mahindra capitalized on the rising SUV trend, achieving monthly sales of 3,000–3,500 units with models like the XUV700 and Thar.
+            Kia remained a strong competitor, selling between 2,600–3,000 units per month due to the success of models like the Seltos and Sonet.
+            Toyota and Honda continued to perform well, selling 2,700–3,000 units monthly, with reliable sedans and hybrid options gaining traction.
+            Volkswagen, Renault, and Skoda held steady in the mid-range segment, with monthly sales between 1,400–2,000 units per brand.
+            Mercedes, BMW, and Audi dominated the luxury market, each recording 600–800 units in monthly sales.
+            Jaguar and Land Rover maintained their niche appeal, averaging 400–600 units per month.
+            Porsche, Ferrari, and Lamborghini saw an increase in demand among performance car buyers, with monthly sales ranging from 300–500 units.
+            Rolls Royce, Bentley, and Maserati continued catering to high-end customers, with sales between 200–400 units per month.
+            Nissan, MG Motor, and Ford adapted to shifting market trends, achieving monthly sales of 1,000–2,500 units across various models.</h2>
+        <h3> Want to explore further? Click on a brand’s bar, and it will redirect you to its detailed sales graph.</h3>
+        <div class="graph-container">
+            {{ graphs_html [2022] | safe }}
+        </div>
+    </div>
+    <h1>Car Brands Sales's 2023 </h1>
+    <div class="container">
+        <h2>Maruti Suzuki led the market with an impressive 7,500+ units sold each month, maintaining its stronghold in the industry.
+            Hyundai followed closely, averaging around 4,200–4,500 units per month, showing steady demand.
+            Tata Motors continued its rise, reaching monthly sales of 3,800–4,000 units, driven by popular SUV models.
+            Mahindra saw an upward trend, with sales fluctuating between 3,000–3,500 units monthly.
+            Kia strengthened its position with 2,800–3,200 units sold per month, thanks to its successful SUV lineup.
+            Honda and Toyota maintained a steady pace, selling 2,500–3,000 units monthly.
+            Volkswagen, Renault, and Skoda remained consistent, averaging 1,500–2,000 units per month.
+            Mercedes, BMW, and Audi kept their premium brand appeal, each selling around 600–800 units monthly.
+            Jaguar and Land Rover retained their niche market, with sales ranging between 400–600 units per month.
+            Porsche, Ferrari, and Lamborghini catered to luxury sports car enthusiasts, averaging 300–500 units monthly.
+            Rolls Royce, Bentley, and Maserati upheld their exclusivity, with limited but strong sales of 200–450 units per month.
+            Nissan, MG Motor, and Ford fluctuated between 1,000–2,500 units, adapting to market conditions and customer demand.</h2>
+            <h3> Want to explore further? Click on a brand’s bar, and it will redirect you to its detailed sales graph.</h3>
+        <div class="graph-container">
+            {{ graphs_html [2023] | safe }}
+        </div>
+    </div>
+    <h1> Car Brands Sales's 2024 </h1>
+    <div class="container">
+        <h2>Maruti Suzuki continued its dominance, crossing 7,800+ units per month, solidifying its leadership.
+            Hyundai maintained strong sales, reaching 4,500–4,800 units monthly, with steady demand across its models.
+            Tata Motors grew further, averaging 4,200–4,500 units per month, fueled by its expanding EV lineup.
+            Mahindra saw another year of success, pushing sales to 3,500–4,000 units per month with high SUV demand.
+            Kia held its ground with 3,000–3,500 units per month, maintaining a solid customer base.
+            Toyota and Honda saw a rise in popularity, both averaging 3,000–3,300 units monthly.
+            Volkswagen, Renault, and Skoda retained their steady presence, each selling 1,700–2,200 units per month.
+            Mercedes, BMW, and Audi increased their market share, selling around 700–900 units monthly, driven by luxury sedans and SUVs.
+            Jaguar and Land Rover maintained their premium appeal, with sales between 500–700 units per month.
+            Porsche, Ferrari, and Lamborghini experienced a boost in the luxury segment, with sales ranging from 400–600 units per month.
+            Rolls Royce, Bentley, and Maserati saw a slight increase, reaching 300–500 units per month as luxury car demand grew.
+            Nissan, MG Motor, and Ford showed resilience, with sales fluctuating between 1,200–2,700 units per month, adapting to changing market trends.</h2>
+            <h3> Want to explore further? Click on a brand’s bar, and it will redirect you to its detailed sales graph.</h3>
+        <div class="graph-container">
+            {{ graphs_html [2024] | safe }}
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".plotly-graph-div").forEach(graph => {
+                graph.on("plotly_click", function (data) {
+                    if (data.points.length > 0) {
+                        var brand = data.points[0].x;
+                        var year = data.points[0].data.name.split(" ")[2]; // Extract the year
+                        window.location.href = `/compare/brands/${brand}/${year}`;
+                    }
+                });
+            });
+        });
+            document.addEventListener("DOMContentLoaded", function () {
+                let currentLocation = window.location.pathname;
+                let navLinks = document.querySelectorAll(".nav .item a");
+        
+                navLinks.forEach(link => {
+                    if (link.getAttribute("href") === currentLocation) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+    </script>
+    
+</body>
+</html>

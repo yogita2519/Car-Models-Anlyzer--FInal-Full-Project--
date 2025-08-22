@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Model Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />   
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">
+            <h1 class="logo-title"> CAR<span class="highlight">LYZER</span></h1>
+        </div>
+        
+        <div class="item">
+            <a class="home-btn" href="{{ url_for('index') }}">Home</a>
+            <a class="compare-btn" href="{{ url_for('compare') }}">Compare</a>
+            <a class="Brand-btn" href="{{ url_for('carlogo') }}">Brand</a>
+            <a class="About-btn" href="#about">About</a>
+            <a class="Contact Us-btn" href="#contact">Contact Us</a> 
+        </div>
+
+        <div class="btn">
+            <a class="login-btn" href="{{ url_for('login') }}" id="loginBtn">Log in</a>
+        </div>
+        
+        <!-- Profile Icon & Dropdown -->
+        <div class="profile-container" id="profileContainer" style="display: none;">
+            <div class="profile-icon" onclick="toggleDropdown()">
+                <i class="fa-solid fa-user"></i> <!-- User icon -->
+            </div>
+            <div id="myDropdown" class="profile-dropdown">
+                <a id="username-display" ></a>
+                <a href="{{ url_for('changepassword') }}">Change password</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="home">
+        <div class="main-sec">
+            <div class="left">
+                <p class="txt1">Easy And Smart Way To <span style="color: #0043ff8c;">Analyze</span> Your Car</p>
+                <p>Compare car models, explore sales trends, and make an informed decision before purchasing your next car. 
+                   Get insights into market performance and find the best option for you!</p>
+                <div class="btn">
+                    <a href="{{ url_for('compare') }}">
+                    <input class="car" type="button" value="Compare Now">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="right">
+                <img src="{{ url_for('static', filename='image/bmw-22428.png') }}" alt="">
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+<section class="how-it-works">
+    <div class="txt">
+        <p class="txt1">How <span>It Works?</span></p>
+        <p>Understand how the <b>Car Model Analyzer</b> helps you compare and analyze car sales trends easily.</p>
+    </div>
+
+    <div class="steps-container">
+        <div class="step">
+            <span class="step-number">1</span>
+            <h3>Login to Your Account</h3>
+            <p>Start by logging into the system to access all features and personalized recommendations.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <h3>Explore Comparative Graphs</h3>
+            <p>View bar charts comparing car sales of top brands for 2022, 2023, and 2024.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <h3>Check Model-Specific Trends</h3>
+            <p>Click on a brand to see monthly sales trends of its car models.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <h3>Analyze and Decide</h3>
+            <p>Use the data insights to compare different models and make an informed purchase decision.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <h3>Visit the Official Website</h3>
+            <p>Click on the brand’s logo to visit its official site for more details and booking options.</p>
+        </div>
+    </div>
+</section>
+    
+
+    <section class="support-sec">
+        <div class="txt">
+            <p class="txt1">Why <span>Choose</span> Us</p>
+            <p>Explore and analyze car sales trends with data, helping you make the best purchasing decisions.</p>
+        </div>
+    
+        <div class="main-sec">
+            <div class="box">
+                <i class="fa-solid fa-chart-line"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Car Sales Analytics</p>
+                    <p>Get car sales insights for different brands, helping you make informed decisions based on market trends.</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-car-side"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Compare Multiple Brands</p>
+                    <p>Analyze the performance of various car brands with easy-to-read graphs, side-by-side comparisons, and trend analysis.</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-chart-bar"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Interactive Graphs & Insights</p>
+                    <p>Our dynamic and visually engaging graphs make it simple to track car sales patterns over time.</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-globe"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Direct Access to Official Websites</p>
+                    <p>Click on any car brand to visit its official website for specifications, pricing, and more details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <section class="start-sec">
+        <div class="main-sec">
+            <div class="left">
+                <p class="txt1">Ready to Analyze Your Dream Car?</p>
+                <p class="txt2">Compare different car models, explore sales trends, and      ................. make an informed decision before buying your next .............. vehicle. Dive into interactive graphs and discover the ................. best-performing brands!</p>
+                <div class="btn">
+                    <a href="{{ url_for('compare') }}">
+                        <button>Start Comparing</button>
+                    </a>
+                </div>
+            </div>
+    
+            <div class="right">
+                <img src="{{ url_for('static', filename='image/verna.png') }}" alt="Car Image" class="interactive-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-sec">
+        <div class="txt">
+            <p class="txt1">About <span>Us</span></p>
+            <p>Learn more about our mission, vision, and the team behind Car Model Analyzer.</p>
+        </div>
+    
+        <div class="main-sec">
+            <div class="box">
+                <i class="fa-solid fa-bullseye"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Our Mission</p>
+                    <p>To provide accurate and insightful car sales data to help consumers make informed decisions.</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-eye"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Our Vision</p>
+                    <p>To be the leading platform for car sales analysis and comparison, empowering consumers worldwide.</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-users"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Our Team</p>
+                    <p>We are a group of passionate individuals dedicated to bringing you the best car sales insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-sec">
+        <div class="txt">
+            <p class="txt1">Contact <span>Us</span></p>
+            <p>If you have any questions or need further information, feel free to contact us.</p>
+        </div>
+    
+        <div class="main-sec">
+            <div class="box">
+                <i class="fa-solid fa-phone"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Phone</p>
+                    <p>+1 234 567 890</p>
+                    <p>+1 234 567 891</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-envelope"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Email</p>
+                    <p>info@carlyzer.com</p>
+                    <p>info@carlyzer.com</p>
+                </div>
+            </div>
+    
+            <div class="box">
+                <i class="fa-solid fa-map-marker-alt"></i>
+                <div class="txt-sec">
+                    <p class="txt1">Address</p>
+                    <p>123 Car Street, Auto City, CA 12345</p>
+                    <p>123 Car Street, Auto City, CA 12345</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Get all navigation links
+        const navLinks = document.querySelectorAll('.nav .item a');
+
+        // Add click event listener to each link
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // Remove active class from all links
+                navLinks.forEach(link => link.classList.remove('active'));
+                // Add active class to the clicked link
+                this.classList.add('active');
+            });
+        });
+
+        // Set active class based on current URL
+    
+        document.addEventListener("DOMContentLoaded", function () {
+            const username = "{{ session.get('username', '') }}";
+            const loginBtn = document.getElementById("loginBtn");
+            const profileContainer = document.getElementById("profileContainer");
+            const usernameDisplay = document.getElementById("username-display");
+
+            if (username) {
+                loginBtn.style.display = "none";  // Hide login button
+                profileContainer.style.display = "block";  // Show profile icon
+                usernameDisplay.textContent = username;  // Display username
+            }
+
+            // Toggle dropdown visibility
+            window.toggleDropdown = function () {
+                document.getElementById("myDropdown").classList.toggle("show");
+            };
+
+            // Close dropdown when clicking outside
+            window.addEventListener("click", function (event) {
+                if (!event.target.closest(".profile-container")) {
+                    document.getElementById("myDropdown").classList.remove("show");
+                }
+            });
+        });
+    </script>
+    
+</body>
+
+</html>

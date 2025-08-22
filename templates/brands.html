@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ brand_name }} Sales in {{ year }}</title>
+    </head>
+<style>
+    /* Smooth Gradient Background */
+    body {
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        margin: 20px;
+        background: linear-gradient(120deg,rgb(235, 231, 251),rgb(206, 212, 249),rgb(179, 188, 255));
+        color: #333;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .container {
+        width: 80%;
+        height: 150%;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        margin-top: 20px;
+        text-align: center;
+    }
+    
+    /* Stylish Graph Container */
+    .graph-container {
+        margin: 50px auto;
+        width: 80%;
+        max-width: 900px;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    
+    /* Heading Styles */
+    h1{
+        color: #283593;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    h2 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.6;
+        text-align: center;
+        color:rgb(9, 15, 22); /* Blue color */
+        text-transform: uppercase;
+        margin-top: 20px;
+        letter-spacing: 1.2px;
+        text-shadow: 2px 2px 5px rgba(0, 123, 255, 0.3);
+    }
+    
+    /* Back Button with Animation */
+    .back-button {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 14px 22px;
+        background: #7E33FF; /* Vibrant Purple */
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0px 4px 10px rgba(126, 51, 255, 0.3);
+    }
+    
+    /* Smooth Hover Effect */
+    .back-button:hover {
+        background: #5a1ecf;
+        transform: scale(1.05);
+        box-shadow: 0px 6px 15px rgba(126, 51, 255, 0.5);
+    }
+    
+</style>    
+<body>
+    <h1>{{ brand_name }} Sales Data ({{ year }})</h1>
+    <div class="container">
+        <h2> Track the monthly sales of {{ brand_name }} for ({{ year }}) with this graph. It offers an easy way to analyze trends and identify sales patterns</h2>
+    <div class="graph-container">
+        {{ graph_html | safe }}
+        <h2>For more details and to visit the official website of this brand, click the button below to go to the brand section."</h2>
+    <a href="{{ url_for('carlogo') }}" class="back-button">Go to Brand Section</a>
+    </div>
+    </div>
+    <a href="{{ url_for('compare') }}" class="back-button">Back to Home</a>
+    
+</body>
+</html>
